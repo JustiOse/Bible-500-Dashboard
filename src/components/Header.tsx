@@ -17,7 +17,13 @@ const Header: React.FC = () => {
             to="/"
             className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}
           >
-            Dashboard
+            Standings
+          </Link>
+          <Link
+            to="/books"
+            className={`nav-link ${location.pathname === '/books' ? 'active' : ''}`}
+          >
+            Books
           </Link>
         </nav>
       </div>

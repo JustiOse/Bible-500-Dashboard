@@ -26,3 +26,12 @@ export interface ParsedBook {
   /** The header text identified as the participant-name column, if any. */
   nameHeader: string | null;
 }
+
+export interface GrandTotalRow {
+  rank: number;
+  name: string;
+  email: string;
+  maskedEmail: string;
+  booksAttempted: number;
+  grandTotal: number;
+}

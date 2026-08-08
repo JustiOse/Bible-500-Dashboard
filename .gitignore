@@ -32,4 +32,9 @@ yarn-error.log*
 .claude/settings.local.json
 
 # OS
-Thumbs.db 
+Thumbs.db
+
+# Internal working data — contains raw participant emails, keep out of the repo
+/results/
+/scripts/
+*.xlsx 

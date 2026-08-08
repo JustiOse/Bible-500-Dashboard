@@ -1,5 +1,5 @@
 import Papa from 'papaparse';
-import { ParsedBook, ParsedRow } from '../types';
+import { GrandTotalRow, ParsedBook, ParsedRow } from '../types';
 
 const NAME_RE = /name/i;
 const EMAIL_RE = /email/i;
@@ -95,4 +95,32 @@ export function parseBookCsv(csvText: string): ParsedBook {
   });
 
   return { headers, rows: parsedRows, nameHeader: nameIdx >= 0 ? headers[nameIdx] : null };
+}
+
+// Parses the season-wide "Rank,Name,Email,Books Attempted,Grand Total"
+// summary produced by scripts/calculate-grand-totals.js. Headers are
+// fixed/known (we control that script's output), so this parses by
+// position rather than fuzzy-matching header text like parseBookCsv does.
+export function parseGrandTotalsCsv(csvText: string): GrandTotalRow[] {
+  const { data } = Papa.parse<string[]>(csvText, { skipEmptyLines: true });
+  const rows = data as string[][];
+  if (rows.length <= 1) return [];
+
+  return rows.slice(1).map((row) => {
+    const email = (row[2] ?? '').trim();
+    // Merged identities carry more than one email, joined by " / " — mask
+    // each one individually so a merge never leaves a raw email exposed.
+    const maskedEmail = email
+      .split(' / ')
+      .map((e) => maskEmail(e.trim()))
+      .join(' / ');
+    return {
+      rank: parseInt(row[0], 10) || 0,
+      name: (row[1] ?? '').trim(),
+      email,
+      maskedEmail,
+      booksAttempted: parseInt(row[3], 10) || 0,
+      grandTotal: parseFloat(row[4]) || 0,
+    };
+  });
 }

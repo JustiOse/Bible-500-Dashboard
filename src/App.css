@@ -99,6 +99,19 @@
   color: var(--gold-soft);
 }
 
+.button-gold {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-soft) 50%, var(--gold) 100%);
+  color: var(--ink);
+  border: 1px solid var(--gold);
+  box-shadow: 0 4px 12px rgba(202, 162, 62, 0.4);
+}
+
+.button-gold:hover {
+  background: linear-gradient(135deg, var(--gold-soft) 0%, #fff3d1 50%, var(--gold-soft) 100%);
+  box-shadow: 0 6px 20px rgba(202, 162, 62, 0.5), 0 0 16px rgba(202, 162, 62, 0.35);
+  color: var(--ink);
+}
+
 .button-secondary {
   background: linear-gradient(135deg, #3d4252 0%, #262a36 100%);
   color: #ece7d8;
@@ -250,49 +263,83 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 8px;
-  padding: 24px 16px;
-  border-radius: 14px;
+  gap: 10px;
+  padding: 28px 18px;
+  border-radius: 16px;
   background: rgba(246, 239, 220, 0.05);
   border: 1px solid var(--gold-dim);
   min-width: 0;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.champion-avatar {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px dashed var(--gold);
-  color: var(--gold-soft);
-  font-family: 'Cinzel', serif;
-  font-size: 1.6rem;
-  animation: champions-glow 2.4s ease-in-out infinite;
+.champion-card:hover {
+  transform: translateY(-4px);
 }
 
-.champion-1 .champion-avatar {
+.champion-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+
+.champion-1 {
+  background: linear-gradient(165deg, rgba(202, 162, 62, 0.22) 0%, rgba(246, 239, 220, 0.04) 65%);
   border-color: var(--gold-soft);
+  box-shadow: 0 0 24px rgba(202, 162, 62, 0.25);
+}
+.champion-1::before {
+  background: linear-gradient(90deg, var(--gold), var(--gold-soft), var(--gold));
+}
+
+.champion-2 {
+  background: linear-gradient(165deg, rgba(200, 200, 210, 0.16) 0%, rgba(246, 239, 220, 0.04) 65%);
+  border-color: rgba(200, 200, 210, 0.6);
+}
+.champion-2::before {
+  background: linear-gradient(90deg, #9aa0ab, #d4d8de, #9aa0ab);
+}
+
+.champion-3 {
+  background: linear-gradient(165deg, rgba(178, 110, 60, 0.2) 0%, rgba(246, 239, 220, 0.04) 65%);
+  border-color: rgba(178, 110, 60, 0.6);
+}
+.champion-3::before {
+  background: linear-gradient(90deg, #b26e3c, #d99a63, #b26e3c);
 }
 
 .champion-medal {
-  font-size: 1.4rem;
+  font-size: 1.7rem;
   line-height: 1;
 }
 
 .champion-name {
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: 1.05rem;
-  color: #c9c2ae;
+  font-family: 'Cinzel', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--gold-soft);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  letter-spacing: 0.3px;
+  line-height: 1.25;
+}
+
+.champion-1 .champion-name {
+  font-size: 1.5rem;
+  background: linear-gradient(135deg, var(--gold-soft) 0%, #fff3d1 50%, var(--gold-soft) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .champion-score {
   font-family: 'Cinzel', serif;
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: var(--gold-soft);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #ffffff;
 }
 
 @keyframes champions-glow {
@@ -473,6 +520,189 @@
   font-weight: 800;
   color: var(--maroon);
   flex-shrink: 0;
+}
+
+/* ===== Grand Champions showcase ===== */
+.champions-showcase {
+  margin: 20px 0;
+  padding: 22px 24px 24px;
+  border-radius: 18px;
+  background: linear-gradient(165deg, #fbefc9 0%, var(--parchment) 55%, var(--parchment-alt) 100%);
+  border: 1px solid var(--gold);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.champions-showcase-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.champions-showcase-trophy {
+  display: inline-block;
+  font-size: 1.8rem;
+  line-height: 1;
+  margin-right: 8px;
+  vertical-align: middle;
+  filter: drop-shadow(0 2px 5px rgba(202, 162, 62, 0.4));
+}
+
+.champions-showcase-header h2 {
+  display: inline-block;
+  margin: 0;
+  vertical-align: middle;
+  font-size: 1.9rem;
+  letter-spacing: 0.5px;
+}
+
+.champions-showcase-tagline {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+.champions-podium {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  gap: 14px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.champion-tier {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 16px 14px 14px;
+  border-radius: 14px;
+  background: var(--parchment);
+  border: 1px solid var(--gold-dim);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.champion-tier:hover {
+  transform: translateY(-4px);
+}
+
+/* Podium ordering: 2nd | 1st | 3rd, with 1st raised and largest */
+.champion-tier-1 {
+  order: 2;
+  padding: 22px 16px 18px;
+  background: linear-gradient(180deg, #fbe6a8 0%, #fbefc9 100%);
+  border-color: var(--gold);
+  box-shadow: 0 6px 20px rgba(202, 162, 62, 0.35);
+  transform: translateY(-10px);
+}
+
+.champion-tier-1:hover {
+  transform: translateY(-14px);
+}
+
+.champion-tier-2 {
+  order: 1;
+  background: linear-gradient(180deg, #ecebe6 0%, var(--parchment) 100%);
+  border-color: rgba(148, 158, 168, 0.7);
+}
+
+.champion-tier-3 {
+  order: 3;
+  background: linear-gradient(180deg, #f2ddc0 0%, var(--parchment) 100%);
+  border-color: rgba(178, 110, 60, 0.6);
+}
+
+.champion-tier-medal {
+  font-size: 1.9rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.25));
+}
+
+.champion-tier-1 .champion-tier-medal {
+  font-size: 2.4rem;
+}
+
+.champion-tier-names {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  width: 100%;
+}
+
+.champion-tier-name {
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.champion-tier-1 .champion-tier-name {
+  font-size: 1.25rem;
+  color: #7a5c14;
+}
+
+.champion-tier-names-tied .champion-tier-name:not(:last-child) {
+  border-bottom: 1px dashed var(--gold-dim);
+  padding-bottom: 3px;
+}
+
+.champion-tier-score {
+  font-family: 'Cinzel', serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--maroon);
+  line-height: 1;
+}
+
+.champion-tier-1 .champion-tier-score {
+  font-size: 2rem;
+}
+
+.champion-tier-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--ink-soft);
+}
+
+.champion-tier-1 .champion-tier-label {
+  color: #9c7a26;
+}
+
+@media (max-width: 640px) {
+  .champions-showcase {
+    padding: 18px 14px 20px;
+  }
+
+  .champions-showcase-header h2 {
+    font-size: 1.6rem;
+  }
+
+  .champions-podium {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    max-width: 360px;
+  }
+
+  .champion-tier-1,
+  .champion-tier-2,
+  .champion-tier-3 {
+    order: initial;
+    transform: none;
+  }
+
+  .champion-tier-1:hover {
+    transform: translateY(-4px);
+  }
 }
 
 .table-wrapper {
