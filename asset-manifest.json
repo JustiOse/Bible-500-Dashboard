@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/Bible-500-Dashboard/static/css/main.e713bcce.css",
-    "main.js": "/Bible-500-Dashboard/static/js/main.510abe6e.js",
+    "main.js": "/Bible-500-Dashboard/static/js/main.dfc6019b.js",
     "static/media/9. Samuel.csv": "/Bible-500-Dashboard/static/media/9. Samuel.30a6b3ea852ddbe54ac3.csv",
     "static/media/19. Psalms.csv": "/Bible-500-Dashboard/static/media/19. Psalms.44bd1e7284e30805e9fd.csv",
     "static/media/25. Isaiah.csv": "/Bible-500-Dashboard/static/media/25. Isaiah.67d1483b2536a20f693f.csv",
@@ -66,10 +66,10 @@
     "static/media/8. Ruth.csv": "/Bible-500-Dashboard/static/media/8. Ruth.c2a31dcd247b4cad42bf.csv",
     "index.html": "/Bible-500-Dashboard/index.html",
     "main.e713bcce.css.map": "/Bible-500-Dashboard/static/css/main.e713bcce.css.map",
-    "main.510abe6e.js.map": "/Bible-500-Dashboard/static/js/main.510abe6e.js.map"
+    "main.dfc6019b.js.map": "/Bible-500-Dashboard/static/js/main.dfc6019b.js.map"
   },
   "entrypoints": [
     "static/css/main.e713bcce.css",
-    "static/js/main.510abe6e.js"
+    "static/js/main.dfc6019b.js"
   ]
 }
