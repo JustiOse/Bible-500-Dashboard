@@ -9,6 +9,9 @@ const REG_NO_RE = /reg\s*no/i;
 const TOTAL_RE = /^total\b/i;
 // Matches "All Correct" and the "All Cottect" typo (Deuteronomy).
 const ALL_CORRECT_RE = /all\s*co\w*ect/i;
+// Columns a few books (Song of Songs, Wisdom, Isaiah, Haggai) carry that
+// are internal scoring artifacts, not results — hidden from the table.
+const HIDDEN_COLUMN_RE = /^(points|result)$/i;
 
 function findHeaderIndex(headers: string[], pattern: RegExp): number {
   return headers.findIndex((header) => pattern.test(header.trim()));
@@ -94,7 +97,11 @@ export function parseBookCsv(csvText: string): ParsedBook {
     row.rank = rank;
   });
 
-  return { headers, rows: parsedRows, nameHeader: nameIdx >= 0 ? headers[nameIdx] : null };
+  // Keep the full header list above for index detection / cell population,
+  // but hide Points/Result columns from what the table actually renders.
+  const displayHeaders = headers.filter((header) => !HIDDEN_COLUMN_RE.test(header.trim()));
+
+  return { headers: displayHeaders, rows: parsedRows, nameHeader: nameIdx >= 0 ? headers[nameIdx] : null };
 }
 
 // Parses the season-wide "Rank,Name,Email,Books Attempted,Grand Total"

@@ -63,7 +63,7 @@ const Home: React.FC = () => {
       <div className="container">
         {header}
         <div style={{ textAlign: 'center', padding: '48px 0' }}>
-          <h2>Season Standings</h2>
+          <h2>Season Scoreboard</h2>
           <p style={{ color: '#6c757d' }}>Season results aren't available yet. Check back soon.</p>
         </div>
         {booksButton}
@@ -147,7 +147,7 @@ const Home: React.FC = () => {
 
       <div className="container">
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
-          <h2 style={{ margin: 0 }}>Season Standings</h2>
+          <h2 style={{ margin: 0 }}>Season Scoreboard</h2>
           <input
             type="text"
             className="search-box"

@@ -25,7 +25,7 @@ const Books: React.FC = () => {
   return (
     <div className="container">
       <div style={{ textAlign: 'left' }}>
-        <Link to="/" className="button button-secondary button-small">← Back to Standings</Link>
+        <Link to="/" className="button button-secondary button-small">← Back to Scoreboard</Link>
       </div>
       <div style={{ textAlign: 'center', margin: '32px 0' }}>
         <h1>Bible@500 Season 4</h1>
