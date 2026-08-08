@@ -34,7 +34,10 @@ yarn-error.log*
 # OS
 Thumbs.db
 
-# Internal working data — contains raw participant emails, keep out of the repo
+# Internal working data — contains raw participant emails, keep out of the repo.
+# data-raw/ holds the raw per-book CSVs (source of truth for the aggregation
+# script); the copies committed under src/data/ have their emails masked.
 /results/
 /scripts/
+/data-raw/
 *.xlsx 
