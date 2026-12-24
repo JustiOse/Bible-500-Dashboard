@@ -9,7 +9,11 @@
       // Redirects unknown paths back to index.html, preserving the path in
       // the query string, so client-side routing (React Router) can pick it
       // back up after index.html re-decodes it.
-      var pathSegmentsToKeep = 1; // keep "/Bible-500-Dashboard"
+      // 0 because the site is served from the apex domain (public/CNAME ->
+      // bible500.com), so the app lives at "/". It was 1 back when this was
+      // a GitHub project page at /Bible-500-Dashboard, and leaving it there
+      // 404'd every deep link: /books redirected to /?/books's own 404.
+      var pathSegmentsToKeep = 0;
 
       var l = window.location;
       l.replace(
